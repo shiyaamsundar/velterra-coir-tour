@@ -7,18 +7,18 @@ const formats=[
  ['Discs','Coco peat discs','Place a disc in a pot and hydrate it to expand the growing medium in place.','Ask for a diameter to suit your pots'],
  ['Coins','Garden coins','Start individual seedlings in compact portions of compressed coco peat.','30  ·  35  ·  50  ·  70  ·  100 mm']
 ];
-const state=window.tourState={p:0,part:0,split:0,angle:0,tilt:0,mobile:false,reduced:false};
+const state=window.tourState={p:0,part:0,split:0,angle:0,tilt:0,grow:false,x:0,y:0,mobile:false,reduced:false};
 const backs=all('.backdrops>*'),copies=all('.copy'), clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
 let active=0,manual=null,drag=null,updating=false;
 function go(n){
  all('dialog[open]').forEach(d=>d.close());
- window.scrollTo({top:stops[n]/6.7*(document.documentElement.scrollHeight-innerHeight),behavior:reduce.matches?'instant':'smooth'})
+ window.scrollTo({top:stops[n]/6.7*(document.documentElement.scrollHeight-innerHeight),behavior:state.reduced?'instant':'smooth'})
 }
 function show(d){all('dialog[open]').forEach(a=>a.close());d.showModal()}
 function refresh(){
  updating=false;
  let p=state.p=6.7*clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
- state.mobile=portrait.matches;state.reduced=reduce.matches;
+ state.mobile=portrait.matches;state.reduced=$('#motion input').checked;document.body.classList.toggle('reduced',state.reduced);
  const blend=[1, ...[.56,1.56,2.56,4.13,6.15].map(t=>smooth((p-t+.32)/.64)),0];
  active=blend.findLastIndex(x=>x>.5);
  $('.stage').classList.toggle('mill',active===3);
@@ -35,8 +35,11 @@ function refresh(){
  $('#scroll span').textContent=active===5?'Back to start':active===4&&p<5.3&&manual===null?'Scroll for layers':'Scroll to explore';
  $('#tour').classList.toggle('active',active!==4);$('#products').classList.toggle('active',active===4);
  $('.explore').inert=active!==4;$('.explore').style.opacity=blend[4]*(1-blend[5]);
- if(active!==4)manual=null;
+ if(active!==4){manual=null;state.grow=false}
  state.split=manual===null?smooth((p-4.88)/.7):manual;
+ $('#grow span').textContent=state.grow?'Dry view':'Add water';
+ $('#grow').setAttribute('aria-pressed',state.grow);
+ $('#note').textContent=state.grow?'Growth illustration · Not to scale':'Drag to rotate · Illustrative cross-sections';
  $('#split span').textContent=state.split>.5?'Join layers':'Separate layers';
  $('#split').setAttribute('aria-pressed',state.split>.5);
  window.drawTour?.()
@@ -56,8 +59,9 @@ all('[data-about]').forEach(b=>b.onclick=()=>show($('#about')));
 all('[data-quote]').forEach(b=>b.onclick=()=>{$('select').selectedIndex=state.part;$('#edit').click();show($('#quote'))});
 all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d&&!d.matches(':hover'))d.close()})});
 $('#prev').onclick=()=>go((active+5)%6);$('#forward').onclick=()=>go((active+1)%6);
-$('#scroll').onclick=()=>{if(active===4&&state.p<5.3&&manual===null){manual=null;scrollTo({top:5.7/6.7*(document.documentElement.scrollHeight-innerHeight),behavior:reduce.matches?'instant':'smooth'})}else $('#forward').click()};
+$('#scroll').onclick=()=>{if(active===4&&state.p<5.3&&manual===null){manual=null;scrollTo({top:5.7/6.7*(document.documentElement.scrollHeight-innerHeight),behavior:state.reduced?'instant':'smooth'})}else $('#forward').click()};
 $('#menu').onclick=$('#index').onclick=()=>show($('#chapters'));
+$('#grow').onclick=()=>{state.grow=!state.grow;update()};
 $('#split').onclick=()=>{manual=state.split>.5?0:1;update()};
 const surface=$('#drag');
 surface.onpointerdown=e=>{surface.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,state.angle,state.tilt]};
@@ -77,4 +81,7 @@ $('form').onsubmit=e=>{
 }
 $('#edit').onclick=()=>{$('#draft').hidden=true;$('form').hidden=false}
 $('#copy').onclick=async()=>{const t=$('#draft textarea');try{await navigator.clipboard.writeText(t.value);$('#copy').textContent='Copied'}catch{t.focus();t.select();$('#copy').textContent='Text selected'}}
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);reduce.onchange=update;choose(0);refresh()
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);const motionToggle=$('#motion input');
+motionToggle.checked=reduce.matches;
+motionToggle.onchange=()=>{refresh();window.wakeAir?.()};
+reduce.onchange=()=>{motionToggle.checked=reduce.matches;motionToggle.onchange()};choose(0);refresh()
