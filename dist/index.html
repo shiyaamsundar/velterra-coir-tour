@@ -22,7 +22,7 @@
 </div>
 <div class="shade"></div>
 <canvas id="world" aria-hidden="true"></canvas>
-<div class="vignette"></div>
+<canvas id="air" aria-hidden="true"></canvas><div class="vignette"></div>
 <header>
 <button class="brand" data-go="0" aria-label="Velterra home"><img src="leaf.svg" alt="">Velterra</button>
 <nav><button data-go="0" id="tour">Factory tour</button><button data-go="4" id="products">Products</button><button data-about>Our story</button></nav>
@@ -66,8 +66,8 @@
 <button class="hotspot" data-go="1" aria-label="Enter the processing shed"><span></span><b>Processing shed</b></button>
 <div class="explore" inert>
 <div id="drag" aria-label="Rotate 3D model. Use left and right keys to rotate." tabindex="0"></div>
-<div class="controls"><span id="hint">Drag to rotate</span><button id="split"><svg><use href="#layers"/></svg><span>Separate layers</span></button></div>
-<div id="note">Illustrative cross-sections · Not to scale</div>
+<div class="controls"><button id="grow" hidden><svg viewBox="0 0 24 24"><path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2ZM9 15q0 2 2 3"/></svg><span>Add water</span></button><button id="split"><svg><use href="#layers"/></svg><span>Separate layers</span></button></div>
+<div id="note">Drag to rotate · Illustrative cross-sections</div>
 </div>
 <footer>
 <button id="scroll"><i></i><span>Scroll to explore</span></button>
@@ -78,7 +78,7 @@
 </footer>
 </div>
 </main>
-<dialog id="chapters"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button><div class="kicker">Explore Velterra</div><h2>Factory tour</h2><div id="chapterlist"></div><button class="plain" data-about>Our story</button></dialog>
+<dialog id="chapters"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button><div class="kicker">Explore Velterra</div><h2>Factory tour</h2><div id="chapterlist"></div><label id="motion"><input type="checkbox"> Reduce motion</label><button class="plain" data-about>Our story</button></dialog>
 <dialog id="about"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button><div class="kicker">Our story</div><h2>Roots in Tamil Nadu</h2>
 <p>Velterra offers coconut-based growing media for nurseries, greenhouses and gardens. In Tamil Nadu, the outer husk of a familiar crop finds another use, holding moisture around the roots of the next one.</p>
 <p>Growers can choose compressed blocks for mixing, cubes for young plants, or discs and coins for individual pots.</p>
@@ -91,5 +91,5 @@
 <button class="pill primary">Prepare enquiry</button></form>
 <div id="draft" hidden><label>Enquiry draft<textarea rows="8" readonly></textarea></label><button class="pill primary" id="copy">Copy enquiry</button><button class="plain" id="edit">Edit</button><p><a href="https://velterra.in/" target="_blank" rel="noopener">Visit Velterra to contact the team</a></p></div></dialog>
 <noscript>Please enable JavaScript to explore the factory tour.</noscript>
-<script src="tour.js"></script><script defer src="render.js"></script>
+<script src="tour.js"></script><script src="effects.js"></script><script defer src="render.js"></script>
 </body></html>
