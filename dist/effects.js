@@ -14,9 +14,9 @@ function paint(now){
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}else ctx.clearRect(0,0,w,h);
  x+=(tx-x)*.06;y+=(ty-y)*.06;s.x=x;s.y=y;
  document.querySelector('.backdrops').style.translate=(-x*13)+'px '+(-y*10)+'px';
- let fiber=Math.max(0,1-Math.abs(p-1)*1.4,1-Math.abs(p-5.3)*.96);
- if(p<.7||Math.abs(p-2)<.45){
- const fade=p<.7?1-p/.7:1-Math.abs(p-2)/.45;
+ if(p>5.7&&!s.shop)return;let fiber=s.shop?.48:Math.max(0,1-Math.abs(p-2)*1.4,1-Math.abs(p-4)*.96);
+ if(!s.shop&&(p<.7||Math.abs(p-3)<.45)){
+ const fade=p<.7?1-p/.7:1-Math.abs(p-3)/.45;
  const bx=w*(.43+((t*.019+.15)%.5)),by=h*(.158+.017*Math.sin(t*.43));
  ctx.strokeStyle='#161e11';
  for(let j=0;j<7;j++){

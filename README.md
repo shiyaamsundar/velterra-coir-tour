@@ -1,5 +1,11 @@
-# Velterra concept tour
+# Velterra · A buyer's visit
 
-Static demonstration only. Factory scenes and 3D models are illustrative. Confirm production details with the owner. The enquiry builder runs in the browser and sends nothing.
+[Open the interactive pitch](https://shiyaamsundar.github.io/velterra-coir-tour/)
 
-Serve the prebuilt dist directory over HTTP, e.g. python3 -m http.server 8000 --directory dist. To change the 3D scene, run npm install and npm run build. Publish the contents of dist at the root of a static site or GitHub Pages branch. All paths are relative. Three.js and font licences are included in dist/assets/licenses.txt.
+Choose Start factory visit. Follow the guided path or move by scrolling or holding W and S. Drag to look around. Use the + markers to inspect a station. The chapter menu includes HD graphics and reduced motion controls. At the press, compare six coir formats, rotate, separate or hydrate the model, review its use and confirm a simulated order. The selected format follows the packing, truck and ship sequence.
+
+This is a sales concept. Factory, packaging, plant growth, shipment route and loading quantities are illustrative. No orders, payments, enquiries or personal details are transmitted. The quote tool prepares a local text draft. Review all processes and supplier specifications before production use.
+
+## Development
+
+Serve the prebuilt site with `python3 -m http.server 8000 --directory dist`. To modify Three.js, use `npm install` and `npm run build` with Node.js. Source modules include scene.js (renderer and products), product-models.js, journey.js (mill and port), accents.js and finish.js (HD pass). Edit HTML, CSS and interaction scripts in dist directly. GitHub Pages serves the dist subtree on gh-pages. All paths are relative. Three.js and font licences are in dist/assets/licenses.txt.
