@@ -40,3 +40,5 @@ dialog{background:#17281e;color:var(--ivory);width:min(92vw,550px);padding:46px;
 @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){.stage.mill .vignette{background:linear-gradient(#07100699,transparent 22%,#071006a1 50%,#040e06de)}.stage.viewer .vignette{background:linear-gradient(#0005,transparent 34%)}}
 @media(max-width:370px){.brand{font-size:1.65rem}.brand img{width:24px}#menu{margin-left:10px}.contact{font-size:.8rem;padding:0 10px}#choices button{padding:7px 9px}#scroll{font-size:.6rem}.line{width:8vw}}
 .stage,.backdrops{overflow:clip}
+@media(max-width:900px){.concept{display:block;position:fixed;bottom:1.1dvh;left:50%;font-size:.75rem;line-height:1;letter-spacing:.08em;opacity:.85}footer{bottom:4.5dvh}}
+@media(max-height:560px) and (orientation:landscape){.concept{position:absolute;bottom:auto;display:block}footer{bottom:3vh}}
