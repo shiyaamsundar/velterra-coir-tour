@@ -326,7 +326,7 @@ export function createJourney(renderer,tex,peat,s){
  // Turntable and travelling stretch-film carriage
  const wrap=group(scene,4.2,0,-38.5),table=group(wrap),film=group(wrap,0,0,0);
  drum(wrap,iron,0,.18,0,1.785,.36);drum(table,yellow,0,.39,0,1.58,.12);
- 
+
  const sleeve=new T.MeshPhysicalMaterial({color:0xbfdedd,transparent:true,opacity:.22,roughness:.19,metalness:.18,depthWrite:false});
  box(wrap,green,1.85,1.69,0,.44,3.38,.44);
  box(wrap,iron,1.56,1.85,0,.21,3.62,.21);box(film,yellow,1.49,0,0,.65,.18,.74);
